@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Blog Roney Nemer — Pré-candidato
 
-## Getting Started
+Site institucional moderno para a pré-candidatura de **Roney Nemer** (Distrito Federal), com foco em performance, SEO, acessibilidade (WCAG 2.1 AA) e migração do WordPress legado.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, SSG)
+- **TypeScript** + **Tailwind CSS 4**
+- Redirects **301** configurados em `next.config.ts`
+- **Sitemap** e **robots.txt** automáticos
+- JSON-LD: Organization, Article, BreadcrumbList
+
+## Desenvolvimento
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build e deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+Recomendado: **Vercel** ou hospedagem Node com HTTPS (Cloudflare na frente para CDN + WAF).
 
-To learn more about Next.js, take a look at the following resources:
+Defina `NEXT_PUBLIC_SITE_URL` com o domínio final antes do go-live.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estrutura de páginas
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Rota | Descrição |
+|------|-----------|
+| `/` | Home com hero, destaques e grade de notícias |
+| `/sobre` | Perfil e mandato participativo |
+| `/noticias` | Listagem (16 artigos migrados) |
+| `/noticias/[slug]` | Post individual |
+| `/leis`, `/indicacoes`, `/projetos-de-lei`, `/obras` | Páginas institucionais |
+| `/contato` | Formulário + dados |
+| `/privacidade` | LGPD |
 
-## Deploy on Vercel
+## Migração SEO (checklist)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- [x] 10 páginas estáticas recriadas
+- [x] 16 posts em `/noticias/[slug]`
+- [x] Taxonomia unificada em categorias no código
+- [x] ~29 redirects 301 em `src/lib/redirects.ts`
+- [ ] Substituir placeholders de imagem por fotos reais (WebP/AVIF em `/public/images`)
+- [ ] Atualizar e-mail, telefone e redes em `src/lib/site.ts`
+- [ ] Configurar GA4/GTM após consentimento de cookies
+- [ ] Enviar sitemap ao Google Search Console após deploy
+- [ ] Testar Lighthouse (LCP, CLS, A11y)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Obras (Secretaria de Obras GDF)
+
+```bash
+node scripts/parse-obras.mjs
+```
+
+## Indicações parlamentares
+
+```bash
+node scripts/parse-indicacoes.mjs
+```
+
+Converte `scripts/indicacoes-raw.txt` em `src/data/indicacoes.json` (834 indicações, 2003–2013).
+
+## Importar posts do site antigo
+
+```bash
+node scripts/import-from-wordpress.mjs
+```
+
+Baixa os 16 artigos de `roneynemer.com.br` (texto completo, datas reais, imagens HTTPS) para `src/data/posts-imported.json`.
+
+## E-mail (contato e newsletter)
+
+1. Crie conta em [resend.com](https://resend.com) e verifique o domínio
+2. Copie `.env.example` para `.env.local` e preencha:
+
+```env
+RESEND_API_KEY=re_...
+EMAIL_FROM="Site Roney Nemer <contato@seudominio.com.br>"
+EMAIL_TO=contato@roneynemer.com.br
+```
+
+Em desenvolvimento, sem `RESEND_API_KEY`, os envios são simulados no console do servidor (formulários respondem com sucesso).
+
+## Personalização
+
+- **Conteúdo dos posts:** `src/data/posts-imported.json` (ou rode o script de importação)
+- **Páginas institucionais:** `src/lib/institutional.ts`
+- **Configuração global:** `src/lib/site.ts`
+- **Redirects legado:** `src/lib/redirects.ts`
+
+## Imagens
+
+Substitua os placeholders em `PostImage` por arquivos em `/public/images/{slug}.webp` com `next/image`, `width`/`height` ou `aspect-ratio` 16:9 e `srcset` nos breakpoints 320–1920px.
+
+## Licença
+
+Uso exclusivo da campanha / gabinete.
