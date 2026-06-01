@@ -1,4 +1,5 @@
 import importedPosts from "@/data/posts-imported.json";
+import { noTravessao, noTravessaoHtml } from "@/lib/text-format";
 
 export type PostCategory = "noticias" | "projetos" | "legislacao" | "comunidade";
 
@@ -22,7 +23,16 @@ export const categoryLabels: Record<PostCategory, string> = {
   comunidade: "Comunidade",
 };
 
-export const posts: Post[] = importedPosts as Post[];
+function normalizePost(post: Post): Post {
+  return {
+    ...post,
+    title: noTravessao(post.title),
+    excerpt: noTravessao(post.excerpt),
+    content: noTravessaoHtml(post.content),
+  };
+}
+
+export const posts: Post[] = (importedPosts as Post[]).map(normalizePost);
 
 export function getPostBySlug(slug: string): Post | undefined {
   return posts.find((p) => p.slug === slug);

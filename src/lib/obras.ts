@@ -1,4 +1,5 @@
 import obrasData from "@/data/obras.json";
+import { noTravessao } from "@/lib/text-format";
 
 export type ObraCategoria =
   | "pavimentacao"
@@ -31,8 +32,11 @@ export const categoriaObraLabels: Record<ObraCategoria, string> = {
 
 const data = obrasData as { intro: string; obras: Obra[] };
 
-export const obrasIntro = data.intro;
-export const obras: Obra[] = data.obras;
+export const obrasIntro = noTravessao(data.intro);
+export const obras: Obra[] = data.obras.map((obra) => ({
+  ...obra,
+  description: noTravessao(obra.description),
+}));
 
 export function getObraRegions(): string[] {
   const regions = new Map<string, number>();

@@ -24,7 +24,7 @@ export function PaginationNav({
         type="button"
         disabled={currentPage <= 1}
         onClick={onPrevious}
-        className="min-h-11 w-full rounded-md border border-[var(--color-border)] px-4 py-2.5 text-sm font-medium transition hover:bg-[var(--color-primary)]/5 disabled:opacity-40 sm:w-auto"
+        className="min-h-11 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-semibold transition hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-muted)] disabled:opacity-40 sm:w-auto"
       >
         Anterior
       </button>
@@ -35,7 +35,7 @@ export function PaginationNav({
         type="button"
         disabled={currentPage >= totalPages}
         onClick={onNext}
-        className="min-h-11 w-full rounded-md border border-[var(--color-border)] px-4 py-2.5 text-sm font-medium transition hover:bg-[var(--color-primary)]/5 disabled:opacity-40 sm:w-auto"
+        className="min-h-11 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-sm font-semibold transition hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-muted)] disabled:opacity-40 sm:w-auto"
       >
         Próxima
       </button>

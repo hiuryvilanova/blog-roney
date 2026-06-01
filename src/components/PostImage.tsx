@@ -1,11 +1,11 @@
 import Image from "next/image";
 
 const gradients: Record<string, string> = {
-  default: "from-[#0B3D2E] to-[#1a5c45]",
-  projetos: "from-[#0B3D2E] to-[#2d6a4f]",
-  comunidade: "from-[#1d3557] to-[#457b9d]",
-  legislacao: "from-[#3d405b] to-[#6d6875]",
-  noticias: "from-[#0B3D2E] to-[#40916c]",
+  default: "from-[#e8e8e4] to-[#d4d4ce]",
+  projetos: "from-[#ebe8e0] to-[#d8d2c4]",
+  comunidade: "from-[#ebe9e2] to-[#ddd6c8]",
+  legislacao: "from-[#e6e6e2] to-[#d0d0ca]",
+  noticias: "from-[#f0ede4] to-[#e0d9c8]",
 };
 
 function hashSlug(slug: string): keyof typeof gradients {
@@ -49,11 +49,15 @@ export function PostImage({
 
   return (
     <div
-      className={`flex h-full w-full items-end bg-gradient-to-br ${gradient} p-4 ${className}`}
+      className={`relative flex h-full w-full items-end bg-gradient-to-br ${gradient} p-4 ${className}`}
       role="img"
       aria-label={`Ilustração: ${title}`}
     >
-      <span className="line-clamp-2 text-sm font-medium text-white/90">{title}</span>
+      <span
+        className="absolute left-0 top-0 h-0.5 w-12 bg-[var(--color-accent)]/80"
+        aria-hidden="true"
+      />
+      <span className="line-clamp-2 text-sm font-medium text-[var(--color-muted)]">{title}</span>
     </div>
   );
 }

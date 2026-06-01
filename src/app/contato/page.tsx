@@ -1,4 +1,5 @@
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CandidatePhoto } from "@/components/CandidatePhoto";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHeader } from "@/components/PageHeader";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
@@ -29,6 +30,20 @@ export default function ContatoPage() {
 
         <div className="grid gap-10 md:gap-12 lg:grid-cols-5">
           <div className="lg:col-span-2">
+            <figure className="mb-8 overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-sm">
+              <div className="relative aspect-[4/3] w-full">
+                <CandidatePhoto
+                  photo="falando"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 360px"
+                  className="object-cover object-[center_20%]"
+                />
+              </div>
+              <figcaption className="border-t border-[var(--color-border)] px-4 py-3 text-sm text-[var(--color-muted)]">
+                Estou à disposição para ouvir você. Mandatos compartilhados com a população do DF.
+              </figcaption>
+            </figure>
+
             <h2 className="text-lg font-semibold text-[var(--color-primary)]">Outros canais</h2>
             <ul className="mt-6 space-y-4">
               <li className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
@@ -68,7 +83,7 @@ export default function ContatoPage() {
                 <address className="mt-2 not-italic text-[var(--color-muted)]">
                   <p>{organization.address.street}</p>
                   <p>
-                    {organization.address.city} — {organization.address.region}
+                    {organization.address.city}, {organization.address.region}
                   </p>
                 </address>
               </li>

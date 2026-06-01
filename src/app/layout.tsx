@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { CookieBanner } from "@/components/CookieBanner";
-import { WhatsAppFloating } from "@/components/WhatsAppFloating";
+import { FloatingActions } from "@/components/FloatingActions";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b3d2e",
+  themeColor: "#fafaf8",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -50,7 +50,7 @@ const organizationSchema = {
   "@type": "Organization",
   name: siteConfig.organization.name,
   url: siteConfig.url,
-  logo: `${siteConfig.url}/logo.png`,
+  logo: `${siteConfig.url}/candidate/perfil.png`,
   email: siteConfig.organization.email,
   telephone: siteConfig.organization.phone,
   address: {
@@ -81,7 +81,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <WhatsAppFloating />
+        <FloatingActions />
         <CookieBanner />
       </body>
     </html>

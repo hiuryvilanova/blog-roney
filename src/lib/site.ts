@@ -1,8 +1,14 @@
 export const siteConfig = {
   name: "Rôney Nemer",
-  title: "Rôney Nemer — Pré-candidato",
+  /** Cargo disputado na próxima eleição */
+  candidacy: {
+    full: "Pré-candidato a Deputado Distrital",
+    short: "Deputado Distrital pelo DF",
+    chamber: "Câmara Legislativa do Distrito Federal (CLDF)",
+  },
+  title: "Rôney Nemer, Pré-candidato a Deputado Distrital",
   description:
-    "Acompanhe projetos, leis, obras e ações de Rôney Nemer pelo Distrito Federal. Arquiteto, ex-deputado e trabalho em favor da população desde 1978.",
+    "Pré-candidato a Deputado Distrital pelo DF. Acompanhe projetos, leis, obras e a trajetória de Rôney Nemer, arquiteto, ex-deputado distrital e federal, ex-secretário de Obras e ex-presidente do Ibram.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://roneynemer.com.br",
   locale: "pt_BR",
   author: "Rôney Nemer",
@@ -37,12 +43,19 @@ export const siteConfig = {
     { label: "Início", href: "/" },
     { label: "Sobre", href: "/sobre" },
     { label: "Notícias", href: "/noticias" },
+    { label: "Galeria", href: "/galeria" },
+    { label: "Agenda", href: "/agenda" },
+    { label: "Imprensa", href: "/imprensa" },
     { label: "Projetos de Lei", href: "/projetos-de-lei" },
     { label: "Leis", href: "/leis" },
     { label: "Indicações", href: "/indicacoes" },
     { label: "Obras", href: "/obras" },
     { label: "Contato", href: "/contato" },
   ],
+  flickr: {
+    profileUrl: "https://www.flickr.com/photos/roneynemerdf/",
+    username: "roneynemerdf",
+  },
   cta: {
     label: "Fale com a equipe",
     href: "/contato",

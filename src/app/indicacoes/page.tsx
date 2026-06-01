@@ -1,8 +1,8 @@
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { IndicacoesList } from "@/components/IndicacoesList";
-import { PageHeader } from "@/components/PageHeader";
+import { AcervoPageShell } from "@/components/acervo/AcervoPageShell";
 import { getIndicacaoStats, getIndicacaoYears, indicacoes } from "@/lib/indicacoes";
 import { buildMetadata } from "@/lib/seo";
+import { formatYearRange } from "@/lib/text-format";
 
 export const metadata = buildMetadata({
   title: "Indicações",
@@ -14,43 +14,42 @@ export const metadata = buildMetadata({
 export default function IndicacoesPage() {
   const years = getIndicacaoYears();
   const { total, byYear } = getIndicacaoStats();
+  const yearRange = formatYearRange(years[years.length - 1]!, years[0]!);
 
   return (
-    <>
-      <PageHeader
-        title="Indicações parlamentares"
-        description={`Encaminhamentos formais ao Executivo e órgãos do DF com base nas demandas das comunidades. Acervo de ${total} indicações entre 2003 e 2013.`}
-      />
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-        <Breadcrumbs items={[{ label: "Início", href: "/" }, { label: "Indicações" }]} />
-
-        <div className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-          {byYear.slice(0, 5).map(({ year, count }) => (
-            <div
-              key={year}
-              className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-3 text-center sm:p-4"
-            >
-              <p className="font-serif text-xl font-bold text-[var(--color-primary)] sm:text-2xl">{count}</p>
-              <p className="text-xs text-[var(--color-muted)]">em {year}</p>
-            </div>
-          ))}
-          <div className="col-span-2 rounded-lg border border-[var(--color-primary)]/20 bg-[var(--color-primary)]/5 p-3 text-center sm:col-span-1 sm:p-4">
-            <p className="font-serif text-2xl font-bold text-[var(--color-primary)]">{total}</p>
-            <p className="text-xs text-[var(--color-muted)]">total no acervo</p>
-          </div>
-        </div>
-
-        <div className="prose-content mb-8 max-w-3xl">
-          <p>
-            As indicações são instrumentos do mandato legislativo para solicitar ao Governo do Distrito
-            Federal a realização de obras, serviços e melhorias em educação, saúde, transporte, segurança
-            e urbanização — com forte presença no{" "}
-            <strong>Recanto das Emas</strong>, Samambaia, Ceilândia, Planaltina, Taguatinga e demais RAs.
-          </p>
-        </div>
-
-        <IndicacoesList items={indicacoes} years={years} />
-      </div>
-    </>
+    <AcervoPageShell
+      currentPath="/indicacoes"
+      hero={{
+        eyebrow: "Mandato legislativo · CLDF",
+        title: "Indicações parlamentares",
+        description:
+          "Encaminhamentos formais ao Executivo e órgãos do DF com base nas demandas das comunidades, lideranças e prefeitos de quadra.",
+        highlight: `Acervo digital com ${total} indicações entre ${yearRange}, priorizando obras, serviços e melhorias em educação, saúde, transporte e urbanização.`,
+      }}
+      breadcrumbs={[{ label: "Início", href: "/" }, { label: "Indicações" }]}
+      stats={[
+        { value: total, label: "indicações no acervo", highlight: true },
+        { value: yearRange, label: "período coberto" },
+        { value: years.length, label: "anos com registros" },
+        {
+          value: byYear[0]?.count ?? 0,
+          label: `registros em ${byYear[0]?.year ?? ""}`,
+        },
+      ]}
+      breakdown={{
+        title: "Indicações por ano",
+        items: byYear.map(({ year, count }) => ({ label: String(year), count })),
+      }}
+      intro={
+        <p>
+          As indicações são instrumentos do mandato para solicitar ao Governo do Distrito Federal a
+          realização de obras, serviços e melhorias, com forte presença no{" "}
+          <strong>Recanto das Emas</strong>, Samambaia, Ceilândia, Planaltina, Taguatinga e demais
+          regiões administrativas.
+        </p>
+      }
+    >
+      <IndicacoesList items={indicacoes} years={years} />
+    </AcervoPageShell>
   );
 }

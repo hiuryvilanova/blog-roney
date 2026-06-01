@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { defaultOgImage } from "./candidate-photos";
 import { siteConfig } from "./site";
 
 export function buildMetadata({
@@ -15,7 +16,7 @@ export function buildMetadata({
   type?: "website" | "article";
 }): Metadata {
   const url = `${siteConfig.url}${path}`;
-  const ogImage = image ?? `${siteConfig.url}/og-default.jpg`;
+  const ogImage = image ?? `${siteConfig.url}${defaultOgImage}`;
 
   return {
     title: `${title} | ${siteConfig.name}`,

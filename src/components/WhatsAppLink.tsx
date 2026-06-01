@@ -58,7 +58,7 @@ export function WhatsAppLink({
                 </span>
               )}
               <span className="mt-2 block max-w-md text-sm text-[var(--color-muted)]">
-                {whatsappConfig.responseHint} A mensagem abre pronta no seu WhatsApp — é só
+                {whatsappConfig.responseHint} A mensagem abre pronta no seu WhatsApp. É só
                 enviar.
               </span>
             </span>
@@ -97,7 +97,7 @@ export function WhatsAppLink({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${buttonBase} bg-[var(--color-whatsapp)] px-6 py-3 text-base text-white shadow-lg hover:bg-[var(--color-whatsapp-hover)] hover:shadow-xl ${className}`}
+        className={`${buttonBase} bg-[var(--color-whatsapp)] px-6 py-3 text-base text-white shadow-sm hover:bg-[var(--color-whatsapp-hover)] ${className}`}
         aria-label={label}
       >
         <WhatsAppIcon className="h-5 w-5" />
@@ -148,7 +148,7 @@ export function WhatsAppLink({
       <WhatsAppIcon className="h-5 w-5 shrink-0 text-[var(--color-whatsapp)]" />
       <span>
         {whatsappConfig.display}
-        <span className="sr-only"> — {whatsappConfig.contactName}</span>
+        <span className="sr-only">, {whatsappConfig.contactName}</span>
       </span>
     </a>
   );

@@ -50,13 +50,13 @@ export function CookieBanner() {
             <label className="flex items-start gap-3">
               <input type="checkbox" checked disabled className="mt-1" />
               <span>
-                <strong>Essenciais</strong> — necessários para navegação e segurança (sempre ativos).
+                <strong>Essenciais</strong>: necessários para navegação e segurança (sempre ativos).
               </span>
             </label>
             <label className="flex items-start gap-3">
               <input type="checkbox" id="analytics-cookies" className="mt-1" />
               <span>
-                <strong>Analíticos</strong> — métricas agregadas (ex.: Google Analytics), apenas com
+                <strong>Analíticos</strong>: métricas agregadas (ex.: Google Analytics), apenas com
                 consentimento.
               </span>
             </label>

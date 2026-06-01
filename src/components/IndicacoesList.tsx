@@ -2,6 +2,13 @@
 
 import { useMemo, useState } from "react";
 import type { Indicacao } from "@/lib/indicacoes";
+import {
+  filterInputClass,
+  filterLabelClass,
+  filterSelectClass,
+  ListFilterBar,
+  ListResultsCount,
+} from "./acervo/ListFilterBar";
 import { PaginationNav } from "./PaginationNav";
 
 const PAGE_SIZE = 25;
@@ -47,56 +54,64 @@ export function IndicacoesList({ items, years }: IndicacoesListProps) {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 md:flex-row md:items-end">
-        <div className="min-w-0 flex-1">
-          <label htmlFor="busca-indicacoes" className="block text-sm font-medium">
-            Buscar
-          </label>
-          <input
-            id="busca-indicacoes"
-            type="search"
-            value={query}
-            onChange={(e) => handleSearch(e.target.value)}
-            placeholder="Número, região, escola, obra..."
-            className="mt-1 min-h-11 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-base focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-          />
+      <ListFilterBar>
+        <div className="flex flex-col gap-4 md:flex-row md:items-end">
+          <div className="min-w-0 flex-1">
+            <label htmlFor="busca-indicacoes" className={filterLabelClass}>
+              Buscar
+            </label>
+            <input
+              id="busca-indicacoes"
+              type="search"
+              value={query}
+              onChange={(e) => handleSearch(e.target.value)}
+              placeholder="Número, região, escola, obra..."
+              className={filterInputClass}
+            />
+          </div>
+          <div className="w-full md:w-44">
+            <label htmlFor="ano-indicacoes" className={filterLabelClass}>
+              Ano
+            </label>
+            <select
+              id="ano-indicacoes"
+              value={year}
+              onChange={(e) => handleYear(e.target.value)}
+              className={filterSelectClass}
+            >
+              <option value="">Todos</option>
+              {years.map((y) => (
+                <option key={y} value={y}>
+                  {y}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
-        <div className="w-full md:w-44">
-          <label htmlFor="ano-indicacoes" className="block text-sm font-medium">
-            Ano
-          </label>
-          <select
-            id="ano-indicacoes"
-            value={year}
-            onChange={(e) => handleYear(e.target.value)}
-            className="mt-1 min-h-11 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-base"
-          >
-            <option value="">Todos</option>
-            {years.map((y) => (
-              <option key={y} value={y}>
-                {y}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
+      </ListFilterBar>
 
-      <p className="mt-4 text-sm text-[var(--color-muted)]">
-        {filtered.length === items.length
-          ? `${items.length} indicações parlamentares registradas`
-          : `${filtered.length} de ${items.length} indicações`}
-      </p>
+      <ListResultsCount
+        filtered={filtered.length}
+        total={items.length}
+        singular="indicação"
+        plural="indicações"
+      />
 
-      <ul className="mt-6 divide-y divide-[var(--color-border)]">
+      <ul className="mt-6 space-y-3" role="list">
         {pageItems.map((item) => (
-          <li key={`${item.id}-${item.description.slice(0, 40)}`} className="py-5">
+          <li
+            key={`${item.id}-${item.description.slice(0, 40)}`}
+            className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5"
+          >
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-[var(--color-primary)]/10 px-2.5 py-0.5 font-mono text-sm font-semibold text-[var(--color-primary)]">
+              <span className="rounded-md bg-[var(--color-surface-alt)] px-2.5 py-0.5 font-mono text-sm font-semibold text-[var(--color-primary)]">
                 {item.id}
               </span>
-              <span className="text-xs text-[var(--color-muted)]">{item.year}</span>
+              <span className="rounded-full bg-[var(--color-accent-muted)] px-2.5 py-0.5 text-xs font-medium text-[var(--color-accent-foreground)]">
+                {item.year}
+              </span>
             </div>
-            <p className="mt-2 text-[var(--color-muted)] leading-relaxed">{item.description}</p>
+            <p className="mt-2 leading-relaxed text-[var(--color-muted)]">{item.description}</p>
           </li>
         ))}
       </ul>

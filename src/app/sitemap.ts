@@ -10,6 +10,9 @@ const staticPages = [
   "/indicacoes",
   "/projetos-de-lei",
   "/obras",
+  "/galeria",
+  "/agenda",
+  "/imprensa",
   "/contato",
   "/privacidade",
 ];

@@ -156,7 +156,7 @@ export function ContactForm() {
       )}
 
       {status === "success" && (
-        <p className="text-sm text-green-700" role="status">
+        <p className="text-sm font-medium text-[var(--color-accent-foreground)]" role="status">
           Mensagem enviada com sucesso. Retornaremos em breve.
         </p>
       )}

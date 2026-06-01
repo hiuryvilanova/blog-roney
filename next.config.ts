@@ -11,6 +11,16 @@ const nextConfig: NextConfig = {
         hostname: "www.roneynemer.com.br",
         pathname: "/novo-site/wp-content/uploads/**",
       },
+      {
+        protocol: "https",
+        hostname: "live.staticflickr.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "*.staticflickr.com",
+        pathname: "/**",
+      },
     ],
   },
   async redirects() {

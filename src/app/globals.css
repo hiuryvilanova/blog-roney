@@ -1,29 +1,41 @@
 @import "tailwindcss";
 
 :root {
+  /* Neutros — base clara e arejada */
   --color-background: #fafaf8;
   --color-surface: #ffffff;
-  --color-surface-alt: #f4f6f5;
-  --color-foreground: #1a1f1c;
-  --color-muted: #4a5750;
-  --color-primary: #0b3d2e;
-  --color-primary-light: #146b4a;
-  --color-primary-dark: #062a20;
-  --color-accent: #c9a227;
-  --color-accent-hover: #dbb42e;
-  --color-border: #dde5e1;
+  --color-surface-alt: #f3f3f0;
+  --color-foreground: #2a2a28;
+  --color-muted: #6b6b66;
+  --color-border: #e6e6e1;
+
+  /* Marca: grafite suave (evita preto puro) */
+  --color-primary: #2a2a28;
+  --color-primary-light: #454542;
+  --color-primary-dark: #1f1f1d;
+
+  /* Marca: amarelo mais suave */
+  --color-accent: #d9b84a;
+  --color-accent-hover: #e8cc6e;
+  --color-accent-muted: #f8f5ed;
+  --color-accent-subtle: rgba(217, 184, 74, 0.12);
+  --color-accent-foreground: #7a6a38;
+
+  --color-on-primary: #ffffff;
+  --color-on-accent: #2a2a28;
+
   --color-whatsapp: #25d366;
-  --color-whatsapp-dark: #128c7e;
+  --color-whatsapp-dark: #1a9d52;
   --color-whatsapp-hover: #20bd5a;
 }
 
 @keyframes whatsapp-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+    box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
   }
 }
 
@@ -79,12 +91,21 @@
     margin-bottom: 1rem;
     color: var(--color-muted);
     line-height: 1.75;
+    max-width: 72ch;
+  }
+
+  .prose-content p:last-child {
+    margin-bottom: 0;
   }
 
   .prose-content a {
     color: var(--color-primary);
     text-decoration: underline;
     text-underline-offset: 2px;
+  }
+
+  .prose-content a:hover {
+    color: var(--color-primary-light);
   }
 
   .prose-content ul {
@@ -127,9 +148,169 @@
   }
 }
 
-/* Área útil em celulares com notch e botão flutuante */
+/* Faixa de marca discreta */
+.brand-strip {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-accent) 20%,
+    var(--color-accent-hover) 50%,
+    var(--color-accent) 80%,
+    transparent 100%
+  );
+  height: 2px;
+  opacity: 0.85;
+}
+
+/* Cabeçalhos de página — fundo claro */
+.page-hero {
+  background: linear-gradient(
+    180deg,
+    var(--color-surface) 0%,
+    var(--color-background) 100%
+  );
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-foreground);
+}
+
+.page-hero__eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent-foreground);
+}
+
+.page-hero__highlight {
+  border-left: 2px solid var(--color-accent);
+  padding-left: 1rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
 @supports (padding: max(0px)) {
   .safe-bottom {
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
   }
+}
+
+@keyframes causes-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.causes-marquee-viewport {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+}
+
+.causes-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: causes-marquee-scroll 60s linear infinite;
+  will-change: transform;
+}
+
+.causes-marquee-viewport:hover .causes-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .causes-marquee-viewport {
+    display: none;
+  }
+
+  .causes-marquee-static {
+    display: flex !important;
+  }
+
+  .causes-marquee-track {
+    animation: none;
+  }
+
+  .hero-carousel-slide {
+    transition: none !important;
+  }
+
+  .hero-typewriter-cursor {
+    animation: none;
+    opacity: 1;
+    background: currentColor;
+  }
+
+  .hero-eyebrow-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Destaque do título — sublinhado arredondado, só no texto */
+.hero-text-highlight {
+  display: inline;
+  color: inherit;
+  font-weight: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.12em;
+  background-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent calc(100% - 0.28em),
+    var(--color-accent) calc(100% - 0.28em),
+    var(--color-accent-hover) 100%
+  );
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border-radius: 0.4em 0.4em 0.12em 0.12em;
+}
+
+/* Cursor de digitação */
+@keyframes hero-cursor-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.hero-typewriter-cursor {
+  height: 0.85em;
+  background: var(--color-accent);
+  border-radius: 1px;
+  animation: hero-cursor-blink 0.9s step-end infinite;
+}
+
+@keyframes hero-eyebrow-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-eyebrow-in {
+  animation: hero-eyebrow-fade 0.45s ease-out forwards;
 }

@@ -6,6 +6,13 @@ import {
   type Obra,
   type ObraCategoria,
 } from "@/lib/obras";
+import {
+  filterInputClass,
+  filterLabelClass,
+  filterSelectClass,
+  ListFilterBar,
+  ListResultsCount,
+} from "./acervo/ListFilterBar";
 import { PaginationNav } from "./PaginationNav";
 
 const PAGE_SIZE = 20;
@@ -49,89 +56,94 @@ export function ObrasList({ items, regions, categories }: ObrasListProps) {
 
   return (
     <div>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <div className="md:col-span-2 lg:col-span-1">
-          <label htmlFor="busca-obra" className="block text-sm font-medium">
-            Buscar
-          </label>
-          <input
-            id="busca-obra"
-            type="search"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              resetPage();
-            }}
-            placeholder="Região, hospital, quadra, avenida..."
-            className="mt-1 min-h-11 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5 text-base focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
-          />
+      <ListFilterBar>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="lg:col-span-1">
+            <label htmlFor="busca-obra" className={filterLabelClass}>
+              Buscar
+            </label>
+            <input
+              id="busca-obra"
+              type="search"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                resetPage();
+              }}
+              placeholder="Região, hospital, quadra, avenida..."
+              className={filterInputClass}
+            />
+          </div>
+          <div>
+            <label htmlFor="regiao-obra" className={filterLabelClass}>
+              Região
+            </label>
+            <select
+              id="regiao-obra"
+              value={region}
+              onChange={(e) => {
+                setRegion(e.target.value);
+                resetPage();
+              }}
+              className={filterSelectClass}
+            >
+              <option value="">Todas</option>
+              {regions.map((r) => (
+                <option key={r} value={r}>
+                  {r}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="cat-obra" className={filterLabelClass}>
+              Tipo
+            </label>
+            <select
+              id="cat-obra"
+              value={category}
+              onChange={(e) => {
+                setCategory(e.target.value);
+                resetPage();
+              }}
+              className={filterSelectClass}
+            >
+              <option value="">Todos</option>
+              {categories.map((cat) => (
+                <option key={cat} value={cat}>
+                  {categoriaObraLabels[cat]}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
-        <div>
-          <label htmlFor="regiao-obra" className="block text-sm font-medium">
-            Região
-          </label>
-          <select
-            id="regiao-obra"
-            value={region}
-            onChange={(e) => {
-              setRegion(e.target.value);
-              resetPage();
-            }}
-            className="mt-1 min-h-11 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-base"
-          >
-            <option value="">Todas</option>
-            {regions.map((r) => (
-              <option key={r} value={r}>
-                {r}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="cat-obra" className="block text-sm font-medium">
-            Tipo
-          </label>
-          <select
-            id="cat-obra"
-            value={category}
-            onChange={(e) => {
-              setCategory(e.target.value);
-              resetPage();
-            }}
-            className="mt-1 min-h-11 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5 text-base"
-          >
-            <option value="">Todos</option>
-            {categories.map((cat) => (
-              <option key={cat} value={cat}>
-                {categoriaObraLabels[cat]}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
+      </ListFilterBar>
 
-      <p className="mt-4 text-sm text-[var(--color-muted)]">
-        {filtered.length === items.length
-          ? `${items.length} obras registradas (período como Secretário de Obras do GDF)`
-          : `${filtered.length} de ${items.length} obras`}
-      </p>
+      <ListResultsCount
+        filtered={filtered.length}
+        total={items.length}
+        singular="obra"
+        plural="obras"
+      />
 
-      <ul className="mt-6 space-y-3">
+      <ul className="mt-6 space-y-3" role="list">
         {pageItems.map((item) => (
           <li
             key={item.id}
-            className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4"
+            className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 sm:p-5"
           >
             <div className="flex flex-wrap gap-2 text-xs">
-              <span className="rounded-full bg-[var(--color-primary)]/10 px-2.5 py-0.5 font-medium text-[var(--color-primary)]">
+              <span className="rounded-full bg-[var(--color-surface-alt)] px-2.5 py-0.5 font-medium text-[var(--color-primary)]">
                 {item.region}
               </span>
-              <span className="rounded-full bg-[var(--color-accent)]/20 px-2.5 py-0.5 text-[var(--color-primary-dark)]">
+              <span className="rounded-full bg-[var(--color-accent-muted)] px-2.5 py-0.5 font-medium text-[var(--color-accent-foreground)]">
                 {categoriaObraLabels[item.category]}
               </span>
-              <span className="text-[var(--color-muted)]">{item.period}</span>
+              <span className="rounded-full bg-[var(--color-surface-alt)] px-2.5 py-0.5 text-[var(--color-muted)]">
+                {item.period}
+              </span>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">
+            <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)] sm:text-base">
               {item.description}
             </p>
           </li>

@@ -114,7 +114,7 @@ export default async function PostPage({ params }: PageProps) {
         <footer className="mt-12 border-t border-[var(--color-border)] pt-8">
           <Link
             href="/contato"
-            className="inline-flex rounded-md bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--color-primary-dark)] hover:bg-[var(--color-accent-hover)]"
+            className="inline-flex rounded-md bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--color-on-accent)] hover:bg-[var(--color-accent-hover)]"
           >
             Fale com a equipe sobre este tema
           </Link>

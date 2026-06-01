@@ -1,80 +1,77 @@
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { NewsCard } from "@/components/NewsCard";
-import { PageHeader } from "@/components/PageHeader";
+import { ProjetosLeiFeatured } from "@/components/projetos-lei/ProjetosLeiFeatured";
+import { ProjetosLeiIntro } from "@/components/projetos-lei/ProjetosLeiIntro";
 import { ProjetosLeiList } from "@/components/ProjetosLeiList";
+import { AcervoPageShell } from "@/components/acervo/AcervoPageShell";
 import { getPostsByCategory } from "@/lib/posts";
 import {
   categoriaLabels,
+  getFeaturedLei,
   getProjetoStats,
   getProjetoYears,
+  MANDATO_LEIS_APROVADAS,
+  MANDATO_PROJETOS_APRESENTADOS,
+  MANDATO_PROPOSICOES,
   projetosLei,
   type ProjetoCategoria,
 } from "@/lib/projetos-lei";
 import { buildMetadata } from "@/lib/seo";
+import { formatYearRange } from "@/lib/text-format";
 
 export const metadata = buildMetadata({
   title: "Projetos de Lei",
   description:
-    "Projetos de lei e leis aprovadas de Rôney Nemer na Câmara Legislativa do DF: educação, saúde, transporte, meio ambiente e ação social (2003–2013).",
+    "Projetos de lei de Rôney Nemer na Câmara Legislativa do DF: educação, saúde, transporte, meio ambiente e ação social. Acervo digital com busca e filtros.",
   path: "/projetos-de-lei",
 });
 
 export default function ProjetosPage() {
   const { total, leisAprovadas, byCategory, byYear } = getProjetoStats();
   const years = getProjetoYears();
-  const categories = Object.keys(categoriaLabels) as ProjetoCategoria[];
+  const categories = (Object.keys(categoriaLabels) as ProjetoCategoria[]).filter((cat) =>
+    projetosLei.some((p) => p.category === cat)
+  );
   const relatedPosts = getPostsByCategory("projetos").slice(0, 2);
+  const yearRange = formatYearRange(years[years.length - 1]!, years[0]!);
+  const featuredLei = getFeaturedLei();
 
   return (
-    <>
-      <PageHeader
-        title="Projetos de Lei"
-        description={`Iniciativas legislativas apresentadas na Câmara Legislativa do DF. Acervo de ${total} projetos entre 2003 e 2013, incluindo a Lei 1.018/2012.`}
-      />
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-        <Breadcrumbs
-          items={[{ label: "Início", href: "/" }, { label: "Projetos de Lei" }]}
+    <AcervoPageShell
+      currentPath="/projetos-de-lei"
+      introBare
+      hero={{
+        eyebrow: "Mandato legislativo · CLDF",
+        title: "Projetos de Lei",
+        description:
+          "Iniciativas apresentadas na Câmara Legislativa do Distrito Federal em defesa do serviço público, das famílias e das comunidades do DF.",
+        highlight:
+          "No mandato distrital foram 32 leis aprovadas entre 94 projetos de lei. Este acervo digital permite buscar por tema, ano e ementa.",
+      }}
+      breadcrumbs={[{ label: "Início", href: "/" }, { label: "Projetos de Lei" }]}
+      stats={[]}
+      breakdown={{
+        title: "Projetos por tema",
+        items: byCategory.map(({ label, count }) => ({ label, count })),
+      }}
+      breakdownSecondary={{
+        title: "Projetos por ano",
+        items: byYear.map(({ year, count }) => ({ label: String(year), count })),
+      }}
+      intro={
+        <ProjetosLeiIntro
+          proposicoes={MANDATO_PROPOSICOES}
+          projetosApresentados={MANDATO_PROJETOS_APRESENTADOS}
+          leisAprovadasMandato={MANDATO_LEIS_APROVADAS}
+          totalAcervo={total}
+          leisNoAcervo={leisAprovadas}
+          yearRange={yearRange}
         />
-
-        <div className="mb-10 grid grid-cols-1 gap-4 min-[480px]:grid-cols-3">
-          <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-center">
-            <p className="font-serif text-3xl font-bold text-[var(--color-primary)]">{total}</p>
-            <p className="text-sm text-[var(--color-muted)]">projetos no acervo</p>
-          </div>
-          <div className="rounded-lg border border-[var(--color-accent)]/30 bg-[var(--color-accent)]/10 p-4 text-center">
-            <p className="font-serif text-3xl font-bold text-[var(--color-primary)]">
-              {leisAprovadas}
-            </p>
-            <p className="text-sm text-[var(--color-muted)]">lei aprovada</p>
-          </div>
-          <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-center">
-            <p className="font-serif text-3xl font-bold text-[var(--color-primary)]">
-              {years[years.length - 1]}–{years[0]}
-            </p>
-            <p className="text-sm text-[var(--color-muted)]">anos cobertos</p>
-          </div>
-        </div>
-
-        <details className="mb-10 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-alt)] p-4">
-          <summary className="cursor-pointer font-semibold text-[var(--color-primary)]">
-            Ver por categoria
-          </summary>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-            {byCategory.map(({ label, count }) => (
-              <li key={label} className="flex justify-between text-sm text-[var(--color-muted)]">
-                <span>{label}</span>
-                <span className="font-medium text-[var(--color-foreground)]">{count}</span>
-              </li>
-            ))}
-          </ul>
-        </details>
-
-        <ProjetosLeiList items={projetosLei} years={years} categories={categories} />
-
-        {relatedPosts.length > 0 && (
+      }
+      footer={
+        relatedPosts.length > 0 ? (
           <section className="mt-16 border-t border-[var(--color-border)] pt-12">
-            <h2 className="font-serif text-xl font-bold text-[var(--color-primary)]">
+            <h2 className="font-serif text-xl font-bold text-[var(--color-primary)] sm:text-2xl">
               Notícias relacionadas
             </h2>
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
@@ -84,13 +81,18 @@ export default function ProjetosPage() {
             </div>
             <Link
               href="/noticias"
-              className="mt-6 inline-block font-semibold text-[var(--color-primary)] hover:underline"
+              className="mt-6 inline-flex min-h-11 items-center font-semibold text-[var(--color-primary)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
             >
               Ver todas as notícias →
             </Link>
           </section>
-        )}
+        ) : undefined
+      }
+    >
+      <div className="space-y-10">
+        {featuredLei && <ProjetosLeiFeatured lei={featuredLei} />}
+        <ProjetosLeiList items={projetosLei} years={years} categories={categories} />
       </div>
-    </>
+    </AcervoPageShell>
   );
 }

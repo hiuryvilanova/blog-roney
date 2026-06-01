@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { candidatePhotos } from "@/lib/candidate-photos";
 import { siteConfig } from "@/lib/site";
 import { SearchOverlay } from "./SearchOverlay";
-import { WhatsAppLink } from "./WhatsAppLink";
 
 export function Header() {
   const pathname = usePathname();
@@ -32,25 +33,33 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-surface)]/95 backdrop-blur-md pt-[env(safe-area-inset-top)]">
+      <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-surface)]/90 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="group flex min-w-0 shrink items-center gap-2.5 sm:gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]"
-            aria-label={`${siteConfig.name} — página inicial`}
+            className="group flex min-w-0 shrink items-stretch overflow-hidden rounded-lg transition-colors hover:bg-[var(--color-accent-subtle)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+            aria-label={`${siteConfig.name}, página inicial`}
           >
-            <span
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-base font-bold text-white sm:h-11 sm:w-11 sm:text-lg"
-              aria-hidden="true"
-            >
-              RN
+            <span className="relative aspect-[3/4] h-11 shrink-0 overflow-hidden sm:h-12">
+              <Image
+                src={candidatePhotos.perfil.src}
+                alt=""
+                fill
+                sizes="48px"
+                className="object-cover object-[center_8%] transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                priority
+              />
+              <span
+                className="pointer-events-none absolute inset-y-0 right-0 w-5 bg-gradient-to-r from-transparent to-[var(--color-surface)]/95 transition-colors duration-300 group-hover:to-[var(--color-accent-subtle)] sm:w-6"
+                aria-hidden="true"
+              />
             </span>
-            <span className="flex min-w-0 flex-col">
+            <span className="flex min-w-0 flex-col justify-center border-l-2 border-[var(--color-accent)]/55 py-1 pl-3 pr-1 sm:pl-3.5">
               <span className="truncate text-sm font-bold tracking-tight text-[var(--color-primary)] sm:text-base">
                 {siteConfig.name}
               </span>
-              <span className="truncate text-xs text-[var(--color-muted)]">
-                Distrito Federal
+              <span className="truncate text-xs leading-snug text-[var(--color-muted)]">
+                {siteConfig.candidacy.full}
               </span>
             </span>
           </Link>
@@ -114,17 +123,6 @@ export function Header() {
             >
               <SearchIcon />
             </button>
-            <WhatsAppLink
-              variant="compact"
-              className="hidden min-h-11 sm:inline-flex"
-            />
-            <Link
-              href={siteConfig.cta.href}
-              className="hidden min-h-11 items-center rounded-md bg-[var(--color-accent)] px-3 py-2 text-sm font-semibold text-[var(--color-primary-dark)] transition hover:bg-[var(--color-accent-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] lg:inline-flex xl:px-4"
-            >
-              <span className="hidden xl:inline">{siteConfig.cta.label}</span>
-              <span className="xl:hidden">Contato</span>
-            </Link>
             <button
               type="button"
               className="flex min-h-11 min-w-11 items-center justify-center rounded-md p-2 lg:hidden"
@@ -167,18 +165,6 @@ export function Header() {
                   </li>
                 );
               })}
-              <li className="border-t border-[var(--color-border)] pt-3">
-                <WhatsAppLink variant="button" className="w-full min-h-11" showNumber />
-              </li>
-              <li className="pt-2">
-                <Link
-                  href={siteConfig.cta.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex min-h-11 items-center justify-center rounded-md bg-[var(--color-accent)] px-4 py-3 text-center font-semibold text-[var(--color-primary-dark)]"
-                >
-                  {siteConfig.cta.label}
-                </Link>
-              </li>
             </ul>
           </nav>
         )}

@@ -1,4 +1,5 @@
 import projetosData from "@/data/projetos-lei.json";
+import { noTravessao } from "@/lib/text-format";
 
 export type ProjetoCategoria =
   | "calendario"
@@ -32,7 +33,10 @@ export const categoriaLabels: Record<ProjetoCategoria, string> = {
   outros: "Outros",
 };
 
-export const projetosLei: ProjetoLei[] = projetosData as ProjetoLei[];
+export const projetosLei: ProjetoLei[] = (projetosData as ProjetoLei[]).map((item) => ({
+  ...item,
+  ementa: noTravessao(item.ementa),
+}));
 
 export function getProjetoYears(): number[] {
   const years = new Set(projetosLei.map((p) => p.year));
@@ -62,4 +66,38 @@ export function formatProjetoId(projeto: ProjetoLei): string {
 
 export function isLeiAprovada(projeto: ProjetoLei): boolean {
   return projeto.code === "LEI" || Boolean(projeto.approved);
+}
+
+export function getLeisAprovadas(): ProjetoLei[] {
+  return projetosLei.filter(isLeiAprovada);
+}
+
+/** Lei em destaque no acervo digital */
+export function getFeaturedLei(): ProjetoLei | undefined {
+  return projetosLei.find((p) => p.code === "LEI" && p.number.startsWith("1018"));
+}
+
+export const MANDATO_LEIS_APROVADAS = 32;
+export const MANDATO_PROJETOS_APRESENTADOS = 94;
+export const MANDATO_PROPOSICOES = 1382;
+
+export type ProjetoSort = "recente" | "antigo" | "id";
+
+export function sortProjetos(items: ProjetoLei[], sort: ProjetoSort): ProjetoLei[] {
+  const copy = [...items];
+  switch (sort) {
+    case "antigo":
+      return copy.sort(
+        (a, b) => a.year - b.year || a.number.localeCompare(b.number, "pt-BR", { numeric: true })
+      );
+    case "id":
+      return copy.sort((a, b) =>
+        formatProjetoId(a).localeCompare(formatProjetoId(b), "pt-BR", { numeric: true })
+      );
+    case "recente":
+    default:
+      return copy.sort(
+        (a, b) => b.year - a.year || b.number.localeCompare(a.number, "pt-BR", { numeric: true })
+      );
+  }
 }

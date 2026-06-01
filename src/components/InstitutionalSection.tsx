@@ -2,7 +2,7 @@ interface Item {
   title: string;
   description: string;
   year?: string;
-  /** Lei aprovada — destaque visual em dourado institucional */
+  /** Lei aprovada — destaque em amarelo da campanha */
   isLei?: boolean;
 }
 
@@ -18,7 +18,7 @@ export function InstitutionalSection({ items }: InstitutionalSectionProps) {
           key={item.title}
           className={
             item.isLei
-              ? "rounded-xl border-2 border-[var(--color-accent)] bg-[var(--color-accent)]/8 p-6 first:mt-0"
+              ? "rounded-xl border-2 border-[var(--color-accent)] bg-[var(--color-accent-muted)] p-6 first:mt-0"
               : "py-6 first:pt-0"
           }
         >
@@ -26,7 +26,7 @@ export function InstitutionalSection({ items }: InstitutionalSectionProps) {
             <h2
               className={
                 item.isLei
-                  ? "text-lg font-semibold text-[var(--color-primary-dark)]"
+                  ? "text-lg font-semibold text-[var(--color-primary)]"
                   : "text-lg font-semibold text-[var(--color-foreground)]"
               }
             >
@@ -36,7 +36,7 @@ export function InstitutionalSection({ items }: InstitutionalSectionProps) {
               <span
                 className={
                   item.isLei
-                    ? "rounded-full bg-[var(--color-accent)] px-3 py-0.5 text-xs font-semibold text-[var(--color-primary-dark)]"
+                    ? "rounded-full bg-[var(--color-accent)] px-3 py-0.5 text-xs font-semibold text-[var(--color-on-accent)]"
                     : "rounded-full bg-[var(--color-primary)]/10 px-3 py-0.5 text-xs font-medium text-[var(--color-primary)]"
                 }
               >

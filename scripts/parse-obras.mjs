@@ -4,6 +4,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { noTravessao } from "./text-format.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rawPath = path.join(__dirname, "obras-raw.txt");
@@ -33,7 +34,7 @@ const REGIONS = [
 ];
 
 function normalize(text) {
-  return text.replace(/\s+/g, " ").trim();
+  return noTravessao(text.replace(/\s+/g, " "));
 }
 
 function detectRegion(text) {

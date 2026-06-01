@@ -3,6 +3,7 @@
  * Uso: node scripts/import-from-wordpress.mjs
  */
 import fs from "fs";
+import { noTravessao, noTravessaoHtml } from "./text-format.mjs";
 
 const WP = "https://www.roneynemer.com.br/wp-json/wp/v2/posts";
 
@@ -37,11 +38,13 @@ function stripHtml(html) {
 }
 
 function sanitize(html) {
-  return html
-    .replace(/http:\/\//gi, "https://")
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/\[\/?\w+[^\]]*\]/g, "")
-    .trim();
+  return noTravessaoHtml(
+    html
+      .replace(/http:\/\//gi, "https://")
+      .replace(/<!--[\s\S]*?-->/g, "")
+      .replace(/\[\/?\w+[^\]]*\]/g, "")
+      .trim()
+  );
 }
 
 function excerptFrom(html, max = 200) {
@@ -64,12 +67,14 @@ const map = new Map(all.map((p) => [p.slug, p]));
 const imported = slugs.map(({ slug, wp, category, featured, titleFallback }) => {
   const p = map.get(wp);
   if (!p) throw new Error(`Post não encontrado: ${wp}`);
-  let title = stripHtml(p.title?.rendered ?? "");
-  if (!title && titleFallback) title = titleFallback;
+  let title = noTravessao(stripHtml(p.title?.rendered ?? ""));
+  if (!title && titleFallback) title = noTravessao(titleFallback);
   const content = sanitize(p.content.rendered);
-  const ex = p.excerpt?.rendered
-    ? stripHtml(sanitize(p.excerpt.rendered))
-    : excerptFrom(content);
+  const ex = noTravessao(
+    p.excerpt?.rendered
+      ? stripHtml(sanitize(p.excerpt.rendered))
+      : excerptFrom(content)
+  );
   const img = p._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
   return {
     slug,

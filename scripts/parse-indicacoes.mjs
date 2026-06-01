@@ -5,16 +5,18 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { noTravessao } from "./text-format.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rawPath = path.join(__dirname, "indicacoes-raw.txt");
 const outPath = path.join(__dirname, "../src/data/indicacoes.json");
 
 function normalize(text) {
-  return text
-    .replace(/\s+/g, " ")
-    .replace(/\s+([,.;:])/g, "$1")
-    .trim();
+  return noTravessao(
+    text
+      .replace(/\s+/g, " ")
+      .replace(/\s+([,.;:])/g, "$1")
+  );
 }
 
 function parse(raw) {

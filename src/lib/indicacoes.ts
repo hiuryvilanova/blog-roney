@@ -1,4 +1,5 @@
 import indicacoesData from "@/data/indicacoes.json";
+import { noTravessao } from "@/lib/text-format";
 
 export interface Indicacao {
   id: string;
@@ -7,7 +8,10 @@ export interface Indicacao {
   description: string;
 }
 
-export const indicacoes: Indicacao[] = indicacoesData as Indicacao[];
+export const indicacoes: Indicacao[] = (indicacoesData as Indicacao[]).map((item) => ({
+  ...item,
+  description: noTravessao(item.description),
+}));
 
 export function getIndicacaoYears(): number[] {
   const years = new Set(indicacoes.map((i) => i.year));
